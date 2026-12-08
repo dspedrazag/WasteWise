@@ -121,8 +121,8 @@ These are manual review signals; dashboard color thresholds are not validated al
 
 ## 7. Project documentation
 
-- **Project proposal / course template:** pending; link to be added.
-- **Final project report:** pending; link to be added.
+- **Project proposal / course template:** [AI System Project Proposal (PDF)](documentation/Milestones5%266_Final_WasteWise-2.pdf).
+- **Final project report:** [WasteWise AI Final Project Report (PDF)](documentation/WasteWiseAI.pdf).
 - [Dataset exploration and confidence analysis](playground.ipynb), including the existing external-image results.
 - Model notebooks: [MobileNetV3](01_mobilenetv3.ipynb), [ResNet18](02_resnet18.ipynb), [EfficientNet-B0](03_efficientnetb0.ipynb), and [weighted-loss follow-up](05_efficientnetb0_weighted_loss.ipynb).
 - [Model comparison and selection](04_model_comparison.ipynb) and [application prototype/workflow validation](06_wastewise_app_prototype.ipynb).
