@@ -22,7 +22,7 @@ except ImportError as error:
 from .experiment_data import open_image, subset_rows
 from .experiment_results import (BASELINE, classification_metrics, load_run,
                                  require_new_run, write_json_new)
-from .data_preparation import file_sha256
+from src.data_preparation import file_sha256
 
 
 def seed_everything(seed):
@@ -96,7 +96,7 @@ def make_config(data, model_name, display_name, run_name, model, head, weights, 
     info = model_information(model, head, weights)
     versions = {name: importlib.metadata.version(name)
                 for name in ['torch', 'torchvision', 'numpy', 'pandas', 'Pillow', 'matplotlib']}
-    module_names = ['src/experiment_data.py', 'src/experiment_training.py', 'src/experiment_results.py']
+    module_names = ['src/utils/experiment_data.py', 'src/utils/experiment_training.py', 'src/utils/experiment_results.py']
     return {
         **settings, **info, 'architecture': str(model),
         'schema_version': 1, 'model_name': model_name, 'display_name': display_name,

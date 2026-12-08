@@ -4,6 +4,46 @@ WasteWise is a course prototype for image-based waste classification and
 Gainesville-specific disposal guidance. The completed experiments compare three
 pretrained classifiers and a class-weighted-loss follow-up using TrashNet.
 
+## Repository layout
+
+```text
+WasteWise/
+  README.md                         # Main project documentation
+  src/
+    main.py                         # Standalone Gradio entry point
+    requirements.txt                # Pinned Linux container dependencies
+    utils/                          # Experiment loading, training and comparison utilities
+    models/                         # Model run directories, checkpoints and saved results
+    data/WasteWise_UF_Recycling_Rules.xlsx
+    data_preparation.py             # Checksum-bound preparation utility
+    data_splitting.py               # Checksum-bound split verifier
+  deployment/
+    Dockerfile
+    docker-compose.yml
+  monitoring/prometheus/prometheus.yml
+  data/                             # Experimental data and confidence-test support files
+  manifests/                        # Authoritative preparation, split and review records
+  provenance/                       # Preserved historical training evidence
+  item_level_review/                # Manual review notebook, interface and tests
+  tests/                            # Experiment utility tests
+  *.ipynb                           # Completed exploration, model and prototype notebooks
+```
+
+Model run directories keep their checkpoints, configurations, metrics, histories,
+and predictions together. Only the selected unweighted EfficientNet-B0 checkpoint
+is included in Git; the other checkpoints and original images remain local.
+The rules workbook is runtime data; demonstration images will be added separately.
+
+The two preparation utilities remain directly under `src/` because the split
+verifier checks their exact source hashes. Historical configurations and provenance
+retain their original paths and hashes; those records have not been rewritten to
+describe this layout. Notebooks remain at the root and retain their saved outputs.
+
+Project documents, sample images, a demo video, and an exported Grafana dashboard
+are deferred. Their empty directories and placeholder files are not included.
+Grafana is configured through the existing Compose service and persistent volume;
+the manual setup below remains necessary until a dashboard export is provided.
+
 ## Dataset and inclusion
 
 [TrashNet](https://github.com/garythung/trashnet), created by Gary Thung and Mindy
@@ -38,11 +78,11 @@ relatedness, so residual leakage remains a limitation.
 
 Each model notebook has its own architecture definition and run controls, with
 shared loading, training, evaluation and visualization code in
-`src/experiment_data.py`, `src/experiment_training.py` and
-`src/experiment_results.py`, with the controlled follow-up in
-`src/weighted_experiment.py`. Completed experiment notebooks default to
+`src/utils/experiment_data.py`, `src/utils/experiment_training.py` and
+`src/utils/experiment_results.py`, with the controlled follow-up in
+`src/utils/weighted_experiment.py`. Completed experiment notebooks default to
 `MODE="reload"` to display saved results without training. The unweighted
-EfficientNet-B0 remains the selected model. [The experiment guide](results/experiments/README.md)
+EfficientNet-B0 remains the selected model. [The experiment guide](src/models/README.md)
 documents environment setup, saved artifacts, timing, and execution modes.
 
 The verified
@@ -103,7 +143,7 @@ All experiments load the saved manifest and use the same validation rows.
 The experiments used **Python 3.13.16** on macOS with Apple MPS acceleration.
 The verified experiment package versions are documented here. The standalone
 Docker application has separate pinned dependencies in
-[`application/requirements.txt`](application/requirements.txt).
+[`src/requirements.txt`](src/requirements.txt).
 
 | Package | Version |
 | --- | --- |
@@ -125,7 +165,7 @@ Each saved experiment's `config.json` records its model-library versions,
 platform, device, seed, and data fingerprints. This version list is not a full
 environment lock: transitive dependencies are not pinned, and matching versions
 does not guarantee identical results across devices. Installation commands are
-in the [experiment guide](results/experiments/README.md#environment).
+in the [experiment guide](src/models/README.md#environment).
 
 ## Viewing and rerunning the notebooks
 
@@ -157,7 +197,7 @@ notebook 04 directly loads saved results. Reload does not run inference or
 remeasure timing. A missing image stops its visualization cell; saved figures
 remain viewable in the published notebook. Restoring a model for inference
 requires its matching `best_model.pt`; the selected EfficientNet-B0 baseline
-checkpoint is included in the repository. The [experiment guide](results/experiments/README.md)
+checkpoint is included in the repository. The [experiment guide](src/models/README.md)
 describes the additional requirements for retraining.
 
 Playground locates the project root from the current directory or its parents,
@@ -191,45 +231,62 @@ Importing the module only defines functions; it does not run an audit.
 
 ## Local Docker deployment and monitoring
 
-[`application/app.py`](application/app.py) runs the standalone Gradio workflow
+[`src/main.py`](src/main.py) runs the standalone Gradio workflow
 with the selected unweighted EfficientNet-B0 model, CPU inference, the provisional
 85% confidence threshold, and the existing UF recycling rules. Docker Compose runs
 WasteWise, Prometheus, and Grafana locally, including on an Apple Silicon Mac.
 
-Use Docker Desktop with Docker Compose and BuildKit support for named build
-contexts. Keep `application/` inside the complete project checkout so Compose can
-read `src/` and mount these existing files without copying them:
+Use Docker Desktop with Docker Compose. Keep `deployment/` inside the complete
+project checkout. Compose builds from the repository root using
+`deployment/Dockerfile`; the root `.dockerignore` includes only the runtime code
+and build files. Compose mounts these existing assets without copying them:
 
-- `results/experiments/efficientnet_b0/baseline_seed42_5epochs/` contains
+- `src/models/efficientnet_b0/baseline_seed42_5epochs/` contains
   `best_model.pt`, `config.json`, `metrics.json`, and `complete.json`, all included
   in the repository. The app checks the saved artifact hashes. The selected
   checkpoint is from the completed unweighted EfficientNet-B0 baseline run.
-- `data/WasteWise_UF_Recycling_Rules.xlsx` is the authoritative rules workbook
+- `src/data/WasteWise_UF_Recycling_Rules.xlsx` is the authoritative rules workbook
   included in the repository. The model directory and workbook are mounted
   read-only; the original image dataset is not required to run the app.
 
 From the repository root, start all three services:
 
 ```bash
-cd application
+cd deployment
 docker compose up -d --build
 ```
 
 Open [WasteWise](http://localhost:7860), [Prometheus](http://localhost:9090), and
 [Grafana](http://localhost:3000). These ports bind only to `127.0.0.1`. Stop the
-services from `application/` with:
+services from `deployment/` with:
 
 ```bash
 docker compose down
 ```
 
 The Docker image uses Python 3.13 (`python:3.13-slim-bookworm`) and the direct
-dependency versions pinned in `application/requirements.txt`, including CPU
+dependency versions pinned in `src/requirements.txt`, including CPU
 PyTorch/torchvision. Compose selects Prometheus `v3.16.0` and Grafana `13.3.1`.
 This deployment environment is separate from the macOS/MPS experiment environment
 above. The Python base-image patch version and transitive Python dependencies
 are resolved during the build, so the configuration is not a complete immutable
 environment lock.
+
+For a direct local launch, use Python 3.13 with the experiment packages listed
+above plus `gradio==6.31.0`, `openpyxl==3.1.5`, and
+`prometheus-client==0.26.0`. The `+cpu` PyTorch pins in `src/requirements.txt`
+are Linux container builds; use the documented macOS versions on a Mac.
+From the repository root:
+
+```bash
+python src/main.py
+```
+
+Open the URL printed by Gradio and keep the process running. Press Ctrl+C to
+stop it. The local UI binds to `127.0.0.1` and chooses an available Gradio port;
+metrics use `127.0.0.1:8000`. The Compose monitoring configuration targets the
+containerized application. Use the Compose command above to run all three
+services together.
 
 ### Manual Grafana configuration
 
@@ -282,7 +339,8 @@ notebook checkpoints, and two superseded archive records were removed.
 [Baseline training-code evidence](provenance/baseline_training_evidence.json)
 preserves the exact fingerprint-matching ResNet-18 notebook as UTF-8 text and
 the recorded input cells from all three baseline training sessions. It identifies
-the matching shared modules: the tracked `src/experiment_data.py` and the backup's
+the matching historical shared modules: `src/experiment_data.py` as preserved in
+Git commit `88fca35` before relocation, and the backup's
 `experiment_provenance/baseline_experiment_training.py` and
 `baseline_experiment_results.py`. The exact fingerprinted MobileNetV3-Small and
 EfficientNet-B0 notebook files remain unrecovered; session history supports their

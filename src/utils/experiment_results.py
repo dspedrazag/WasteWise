@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from .experiment_data import open_image
-from .data_preparation import file_sha256
+from src.data_preparation import file_sha256
 
 
 MODEL_NAMES = ['mobilenetv3_small', 'resnet18', 'efficientnet_b0']
@@ -70,7 +70,7 @@ def classification_metrics(y_true, y_pred, classes):
 def run_path(root, model_name, run_name):
     if model_name not in MODEL_NAMES or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,79}', run_name):
         raise ValueError('Use a recognized model and a short run name without directory separators.')
-    base = Path(root).resolve() / 'results/experiments'
+    base = Path(root).resolve() / 'src/models'
     path = base / model_name / run_name
     if not path.resolve().is_relative_to(base.resolve()):
         raise ValueError('Run path escapes the experiment results directory.')
@@ -100,7 +100,7 @@ def load_run(root, model_name, run_name, data, require_checkpoint=False):
     for filename, expected in complete['sha256'].items():
         path = directory / filename
         if filename == 'best_model.pt' and not path.exists() and not require_checkpoint:
-            continue  # Checkpoints are deliberately omitted from Git.
+            continue  # Only the selected baseline checkpoint is included in Git.
         if file_sha256(path) != expected:
             raise ValueError(f'Saved experiment artifact changed: {filename}')
     config = json.loads((directory / 'config.json').read_text())

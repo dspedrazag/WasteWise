@@ -9,10 +9,10 @@ import unittest
 import numpy as np
 import torch
 
-from src import experiment_data as datasets
-from src import experiment_results as results
-from src import experiment_training as training
-from src import weighted_experiment as weighted
+from src.utils import experiment_data as datasets
+from src.utils import experiment_results as results
+from src.utils import experiment_training as training
+from src.utils import weighted_experiment as weighted
 
 
 class WeightedExperimentTests(unittest.TestCase):
@@ -64,7 +64,7 @@ class WeightedExperimentTests(unittest.TestCase):
     def test_baseline_loss_stays_unweighted(self):
         criterion = training.training_criterion(self.baseline['config'], torch.device('cpu'))
         self.assertIsNone(criterion.weight)
-        source = ast.parse((self.root / 'src/experiment_training.py').read_text())
+        source = ast.parse((self.root / 'src/utils/experiment_training.py').read_text())
         evaluation = next(node for node in source.body if isinstance(node, ast.FunctionDef)
                           and node.name == 'evaluate_validation')
         loss_calls = [node for node in ast.walk(evaluation) if isinstance(node, ast.Call)

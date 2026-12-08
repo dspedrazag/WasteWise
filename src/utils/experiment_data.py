@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 from PIL import Image
 
-from .data_preparation import file_sha256, get_project_root, load_dataset_records
+from src.data_preparation import file_sha256, get_project_root, load_dataset_records
 
 
 def rows_sha256(rows):

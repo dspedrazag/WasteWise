@@ -10,8 +10,8 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from src import experiment_data as data
-from src import experiment_results as results
+from src.utils import experiment_data as data
+from src.utils import experiment_results as results
 
 
 class MetricTests(unittest.TestCase):
@@ -48,7 +48,7 @@ class DataBoundaryTests(unittest.TestCase):
     def test_test_image_cannot_be_opened_through_validation(self):
         split = pd.read_csv(self.population['root'] / 'manifests/split_manifest.csv')
         test_path = split.loc[split['subset'] == 'test', 'path'].iloc[0]
-        with patch('src.experiment_data.Image.open') as image_open:
+        with patch('src.utils.experiment_data.Image.open') as image_open:
             with self.assertRaises(ValueError):
                 data.open_image(self.population, test_path, 'validation')
             with self.assertRaises(ValueError):
@@ -56,7 +56,7 @@ class DataBoundaryTests(unittest.TestCase):
             image_open.assert_not_called()
 
     def test_path_traversal_rejected_before_image_access(self):
-        with patch('src.experiment_data.Image.open') as image_open:
+        with patch('src.utils.experiment_data.Image.open') as image_open:
             with self.assertRaises(ValueError):
                 data.open_image(self.population, '../dataset-resized.zip', 'train')
             image_open.assert_not_called()

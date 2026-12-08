@@ -1,6 +1,6 @@
 # WasteWise external-image confidence test
 
-20 Wikimedia Commons candidates, downloaded and visually reviewed before inference on 2026-11-18. This directory is separate from the original TrashNet data and all training, validation and test manifests. The existing Git ignore rules exclude it; no ignore rules were changed.
+20 Wikimedia Commons candidates, downloaded and visually reviewed before inference on 2026-11-18. This directory is separate from the original TrashNet data and all training, validation and test manifests. The support files below are tracked; downloaded images remain excluded from Git.
 
 ## Files and provenance
 

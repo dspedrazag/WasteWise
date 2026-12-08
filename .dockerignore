@@ -1,0 +1,14 @@
+# Include only the runtime code and build files; models and rules are mounted.
+**
+!.dockerignore
+!deployment/
+!deployment/Dockerfile
+!src/
+!src/requirements.txt
+!src/main.py
+!src/data_preparation.py
+!src/utils/
+!src/utils/experiment_data.py
+!src/utils/experiment_training.py
+!src/utils/experiment_results.py
+!src/utils/weighted_experiment.py

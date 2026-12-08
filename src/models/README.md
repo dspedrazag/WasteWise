@@ -10,8 +10,15 @@ The three independent notebooks use the approved split without modifying it:
 
 All three baselines and the weighted-loss experiment are complete. Their real
 metrics, histories, and predictions are saved in separate run directories.
-The experiment notebooks default to `MODE="reload"`; checkpoints remain local
-and are excluded from Git.
+The experiment notebooks default to `MODE="reload"`. The selected unweighted
+EfficientNet-B0 checkpoint is included in Git; other checkpoints remain local
+and are excluded.
+
+The complete run directories were relocated together from `results/experiments/`
+to `src/models/`. Their checkpoint, JSON and CSV contents are unchanged.
+Recorded source paths and hashes describe the historical training layout, while
+current loading and training utilities live in `src/utils/`. The notebooks remain
+at the repository root. Relocation does not establish identical retraining results.
 
 ## Environment
 
@@ -81,7 +88,7 @@ bit-identical results across devices or versions.
 ## Saved files and reload
 
 ```text
-results/experiments/
+src/models/
   README.md
   mobilenetv3_small/<RUN_NAME>/
   resnet18/<RUN_NAME>/
@@ -127,7 +134,8 @@ devices. Published configuration hashes retain the original run provenance;
 editorial notebook updates do not rewrite those records.
 
 Small JSON/CSV files and notebooks with saved outputs can be committed.
-Checkpoints (`*.pt`) and original data are already excluded by `.gitignore`.
+Other checkpoints (`*.pt`) and original data are excluded by `.gitignore`, with
+an explicit exception for the selected EfficientNet-B0 baseline checkpoint.
 Do not clear notebook outputs when preparing the homework submission.
 
 ## Comparison and the weighted-loss experiment

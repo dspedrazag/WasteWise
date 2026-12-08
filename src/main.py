@@ -1,7 +1,7 @@
 """Standalone WasteWise prototype, extracted from 06_wastewise_app_prototype.ipynb.
 
-Run from application/ with the project's scientific Python interpreter:
-    python app.py
+Run from the repository root with the project's Python interpreter:
+    python src/main.py
 
 Uses the existing checkpoint and workbook in the parent project. Uploads are
 session-only temporary files; no prediction history or image logging is enabled.
@@ -55,16 +55,16 @@ from PIL import Image, UnidentifiedImageError
 import gradio as gr
 from prometheus_client import CollectorRegistry, Counter, Histogram, start_http_server
 
-# application/ sits directly below the existing project root; cwd is irrelevant.
+# src/ sits directly below the existing project root; cwd is irrelevant.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.data_preparation import file_sha256
-from src.experiment_training import restore_checkpoint
+from src.utils.experiment_training import restore_checkpoint
 
-RUN_DIRECTORY = PROJECT_ROOT / "results/experiments/efficientnet_b0/baseline_seed42_5epochs"
-RULES_PATH = PROJECT_ROOT / "data/WasteWise_UF_Recycling_Rules.xlsx"
+RUN_DIRECTORY = PROJECT_ROOT / "src/models/efficientnet_b0/baseline_seed42_5epochs"
+RULES_PATH = PROJECT_ROOT / "src/data/WasteWise_UF_Recycling_Rules.xlsx"
 EXPECTED_CLASSES = ["cardboard", "glass", "metal", "paper", "plastic", "trash"]
 # User-provided pilot information; not independently verified official inventories.
 PILOT_BINS = {

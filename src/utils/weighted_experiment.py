@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from . import experiment_results as results
-from .data_preparation import file_sha256
+from src.data_preparation import file_sha256
 
 
 MODEL_NAME = 'efficientnet_b0'
@@ -178,7 +178,7 @@ def prepare_experiment(data, baseline, build_model, device, notebook_name):
     }
     config.update(loss_weighting=class_weight_plan(data), baseline_reference=baseline_reference(baseline),
                   initialization_verification=verification)
-    config['module_sha256']['src/weighted_experiment.py'] = file_sha256(Path(__file__))
+    config['module_sha256']['src/utils/weighted_experiment.py'] = file_sha256(Path(__file__))
     validate_controlled_config(data, baseline, config)
     return model, head, transform, config
 
