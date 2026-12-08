@@ -9,7 +9,7 @@
 - `sources.csv`: source page, original and downloaded URLs, author, license, attribution/credit, dates, transformation, local SHA-256 and final download status.
 - `review.csv`: original and reviewed labels/descriptions/scope, review notes, date and image SHA-256. Used by the notebook.
 - `duplicate_checks.csv`: actual downloaded dimensions, file/pixel hashes and nearest TrashNet perceptual-hash distances.
-- `images/`: the 20 files listed below. Results and the labeled gallery are saved in `../../playground.ipynb`.
+- `images/`: the 20 files listed below. Results and the labeled gallery are saved in `../../notebooks/playground.ipynb`.
 
 ```text
 images/

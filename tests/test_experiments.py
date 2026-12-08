@@ -86,7 +86,7 @@ class RunBoundaryTests(unittest.TestCase):
         names = ['01_mobilenetv3.ipynb', '02_resnet18.ipynb',
                  '03_efficientnetb0.ipynb', '04_model_comparison.ipynb']
         for name in names:
-            notebook = json.loads((root / name).read_text())
+            notebook = json.loads((root / 'notebooks' / name).read_text())
             self.assertEqual(notebook['metadata']['kernelspec']['name'], 'scientific')
             mode = None
             train_calls = 0

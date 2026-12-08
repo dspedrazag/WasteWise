@@ -1,4 +1,4 @@
-"""Standalone WasteWise prototype, extracted from 06_wastewise_app_prototype.ipynb.
+"""Standalone WasteWise prototype, extracted from notebooks/06_wastewise_app_prototype.ipynb.
 
 Run from the repository root with the project's Python interpreter:
     python src/main.py

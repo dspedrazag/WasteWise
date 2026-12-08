@@ -7,7 +7,7 @@ confidence-test files and records remain in place.
 ## Saved results and demonstration use
 
 The results below come from the saved **External Image Confidence Test** outputs
-in [playground.ipynb](../../../playground.ipynb), using the selected unweighted
+in [playground.ipynb](../../../notebooks/playground.ipynb), using the selected unweighted
 EfficientNet-B0 and the fixed **85%** confidence threshold. No inference or
 experiments were rerun when selecting these samples. Exact confidence values may
 vary across environments; these are recorded results, not a new Docker UI test.

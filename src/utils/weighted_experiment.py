@@ -110,7 +110,11 @@ def prepare_experiment(data, baseline, build_model, device, notebook_name):
     from . import experiment_training as training
 
     original = baseline['config']
-    baseline_source = builder_ast(data['root'] / original['notebook'])
+    baseline_notebook = data['root'] / original['notebook']
+    if not baseline_notebook.is_file():
+        # Saved configs retain the historical root-level notebook path.
+        baseline_notebook = data['root'] / 'notebooks' / Path(original['notebook']).name
+    baseline_source = builder_ast(baseline_notebook)
     if builder_ast(data['root'] / notebook_name) != baseline_source:
         raise ValueError('The weighted notebook must retain the baseline model definition.')
     weights = EfficientNet_B0_Weights.IMAGENET1K_V1

@@ -1,6 +1,10 @@
-# WasteWise
+<p align="center">
+  <img src="documentation/wastewise-logo.svg" alt="WasteWise logo" width="80" height="96">
+</p>
 
-## 1. Project title and overview
+# WasteWise AI — Location-Based Recycling Assistant
+
+## Overview
 
 WasteWise is a local Gradio application for image-based waste classification and Gainesville/UF disposal guidance.
 It uses the selected unweighted EfficientNet-B0 checkpoint to classify cardboard, glass, metal, paper, plastic, and trash.
@@ -8,7 +12,7 @@ It uses the selected unweighted EfficientNet-B0 checkpoint to classify cardboard
 Predictions below the provisional **85% confidence threshold** are withheld. Accepted predictions still require item confirmation and condition questions before guidance is provided.
 Softmax confidence is uncalibrated; a confident material prediction does not establish recycling eligibility. Pilot bin inventories are user supplied, not independently verified.
 
-## 2. Repository contents
+## Repository Structure
 
 | Path | Purpose |
 | --- | --- |
@@ -19,13 +23,13 @@ Softmax confidence is uncalibrated; a confident material prediction does not est
 | [`src/requirements.txt`](src/requirements.txt) | Pinned direct dependencies for the Linux CPU container |
 | [`deployment/`](deployment/) | Dockerfile and Compose configuration |
 | [`monitoring/`](monitoring/) | Prometheus configuration and portable Grafana dashboard JSON |
-| Root notebooks, [`manifests/`](manifests/), [`provenance/`](provenance/) | Saved analyses, data records, and historical evidence |
+| [`notebooks/`](notebooks/), [`manifests/`](manifests/), [`provenance/`](provenance/) | Saved analyses, data records, and historical evidence |
 | [`tests/`](tests/), [`item_level_review/`](item_level_review/README.md) | Existing checks and manual review tools |
 | [`README.md`](README.md), [`.gitignore`](.gitignore), [`.dockerignore`](.dockerignore) | Project instructions and Git/build exclusions |
 
 The app's selected checkpoint, model metadata, rules workbook, and samples are tracked. Original datasets and other model checkpoints are excluded; they are unnecessary for running the app.
 
-## 3. System entry point
+## Getting Started
 
 The entry point is **`src/main.py`**. Clone the complete repository, then choose local Python or Docker:
 
@@ -78,11 +82,11 @@ Open [WasteWise](http://localhost:7860), [Prometheus](http://localhost:9090), an
 Run either the local app or the Compose stack for a demonstration; Compose monitoring targets the containerized app.
 To stop the stack while keeping monitoring data, run `docker compose -f deployment/docker-compose.yml down` without `-v`.
 
-## 4. Video demonstration
+## Demo
 
 **Pending:** the demonstration video and its link will be added separately.
 
-## 5. Deployment strategy
+## Deployment
 
 Docker Compose is the reproducible deployment path for this local, CPU-only prototype. It builds the app from the repository root and starts Prometheus and Grafana alongside it.
 The model run directory and rules workbook are mounted read-only from `src/models/` and `src/data/`; keep the complete checkout together.
@@ -91,11 +95,13 @@ The Compose project is `wastewise`. Named volumes `wastewise_grafana_data` and `
 Services bind to localhost. Uploaded images use temporary storage; monitoring records aggregate metrics without image, filename, or user labels.
 
 The container uses Python 3.13, Prometheus `v3.16.0`, and Grafana `13.3.1`. Direct Python dependencies are pinned; transitive packages and the Python base-image patch are not fully locked.
-The rebuilt stack has been checked locally for startup, HTTP access, and metrics scraping. A fresh-clone installation and dashboard re-import have not yet been validated.
+Clean-clone validation on **December 8, 2026**, at commit `a2d491b` passed a fresh macOS Python installation, local and isolated Docker sample workflows, Prometheus scraping, and Grafana dashboard import with all five panels saved and displaying data.
+Docker reused cached build layers; a cache-free Linux dependency installation was not tested. Grafana logged metadata/schema errors, quota HTTP 501 responses, and manifest warnings without blocking the tested import, saving, or display.
+This was a smoke test: it did not cover the full test suite, every sample/rule branch, restart persistence, or other OS/CPU targets. The existing stack and volumes were preserved.
 
 For startup problems, run `docker compose -f deployment/docker-compose.yml logs --tail=50 wastewise prometheus grafana`.
 
-## 6. Monitoring and metrics
+## Monitoring
 
 Prometheus scrapes `wastewise:8000/metrics` every five seconds. Check [Targets](http://localhost:9090/targets) for an **UP** WasteWise target; if it is down, inspect the app logs and Compose network/configuration.
 
@@ -119,18 +125,18 @@ Counters reset when the app restarts. Latency is undefined before inference; the
 Incomplete scans and processing errors are excluded from the decision denominator. Withholding events are separate from completed decisions and must not be used as that percentage's numerator.
 These are manual review signals; dashboard color thresholds are not validated alert limits. Exact queries and panel settings are preserved in the exported JSON.
 
-## 7. Project documentation
+## Documentation
 
 - **Project proposal / course template:** [AI System Project Proposal (PDF)](documentation/Milestones5%266_Final_WasteWise-2.pdf).
 - **Final project report:** [WasteWise AI Final Project Report (PDF)](documentation/WasteWiseAI.pdf).
-- [Dataset exploration and confidence analysis](playground.ipynb), including the existing external-image results.
-- Model notebooks: [MobileNetV3](01_mobilenetv3.ipynb), [ResNet18](02_resnet18.ipynb), [EfficientNet-B0](03_efficientnetb0.ipynb), and [weighted-loss follow-up](05_efficientnetb0_weighted_loss.ipynb).
-- [Model comparison and selection](04_model_comparison.ipynb) and [application prototype/workflow validation](06_wastewise_app_prototype.ipynb).
+- [Dataset exploration and confidence analysis](notebooks/playground.ipynb), including the existing external-image results.
+- Model notebooks: [MobileNetV3](notebooks/01_mobilenetv3.ipynb), [ResNet18](notebooks/02_resnet18.ipynb), [EfficientNet-B0](notebooks/03_efficientnetb0.ipynb), and [weighted-loss follow-up](notebooks/05_efficientnetb0_weighted_loss.ipynb).
+- [Model comparison and selection](notebooks/04_model_comparison.ipynb) and [application prototype/workflow validation](notebooks/06_wastewise_app_prototype.ipynb).
 - [Experiment setup and saved artifacts](src/models/README.md), [confidence-test provenance](data/confidence_test/README.md), [sample attribution](src/data/samples/README.md), and [manual review guide](item_level_review/README.md).
 
 Notebooks retain their saved outputs for viewing without execution. Full notebook reruns require the original datasets and the documented experiment environment; the app does not.
 
-## 8. Version control practices
+## Version Control
 
 Changes are recorded in descriptive Git commits. Source, configuration, completed notebooks, saved results, the selected model, and attributed samples are tracked.
 Development was carried out directly on `main`, with changes reviewed and approved before committing.
@@ -140,7 +146,7 @@ Development was carried out directly on `main`, with changes reviewed and approv
 ChatGPT also assisted with planning, troubleshooting, and documentation review.
 Reported experimental results come from saved executed runs; assistance with documentation and checks does not constitute new model evaluation.
 
-## 9. If not applicable
+## Scope and Limitations
 
 Cloud hosting, Kubernetes, automated retraining, and automated dashboard/data-source provisioning are outside this local prototype's scope. Docker Compose and manual Grafana import are sufficient for the current deployment.
-The trained model, runtime assets, sample data, Docker, Prometheus, and Grafana all apply and are included. The video and final project documents are pending, not marked non-applicable.
+The trained model, runtime assets, sample data, Docker, Prometheus, Grafana, and project PDFs are included. The demonstration video remains pending.

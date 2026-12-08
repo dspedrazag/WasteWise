@@ -2,11 +2,11 @@
 
 The three independent notebooks use the approved split without modifying it:
 
-- `01_mobilenetv3.ipynb`: MobileNetV3-Small.
-- `02_resnet18.ipynb`: ResNet18.
-- `03_efficientnetb0.ipynb`: EfficientNet-B0.
-- `04_model_comparison.ipynb`: completed results, error analysis and selection.
-- `05_efficientnetb0_weighted_loss.ipynb`: completed weighted-loss follow-up.
+- [`01_mobilenetv3.ipynb`](../../notebooks/01_mobilenetv3.ipynb): MobileNetV3-Small.
+- [`02_resnet18.ipynb`](../../notebooks/02_resnet18.ipynb): ResNet18.
+- [`03_efficientnetb0.ipynb`](../../notebooks/03_efficientnetb0.ipynb): EfficientNet-B0.
+- [`04_model_comparison.ipynb`](../../notebooks/04_model_comparison.ipynb): completed results, error analysis and selection.
+- [`05_efficientnetb0_weighted_loss.ipynb`](../../notebooks/05_efficientnetb0_weighted_loss.ipynb): completed weighted-loss follow-up.
 
 All three baselines and the weighted-loss experiment are complete. Their real
 metrics, histories, and predictions are saved in separate run directories.
@@ -17,8 +17,10 @@ and are excluded.
 The complete run directories were relocated together from `results/experiments/`
 to `src/models/`. Their checkpoint, JSON and CSV contents are unchanged.
 Recorded source paths and hashes describe the historical training layout, while
-current loading and training utilities live in `src/utils/`. The notebooks remain
-at the repository root. Relocation does not establish identical retraining results.
+current loading and training utilities live in `src/utils/`. The notebooks are
+in `notebooks/`; the weighted experiment resolves historical notebook paths there
+without rewriting saved configurations or hashes. Relocation does not establish
+identical retraining results.
 
 ## Environment
 

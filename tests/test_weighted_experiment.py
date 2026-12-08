@@ -116,7 +116,7 @@ class WeightedExperimentTests(unittest.TestCase):
             weighted.comparison_table(self.data, self.baseline, fixture)
 
     def test_new_notebook_training_is_opt_in_and_builder_unchanged(self):
-        path = self.root / '05_efficientnetb0_weighted_loss.ipynb'
+        path = self.root / 'notebooks' / '05_efficientnetb0_weighted_loss.ipynb'
         notebook = json.loads(path.read_text())
         self.assertEqual(notebook['metadata']['kernelspec']['name'], 'scientific')
         mode, calls = None, []
@@ -133,7 +133,7 @@ class WeightedExperimentTests(unittest.TestCase):
                                  and n.func.attr == 'train_weighted')
         self.assertIn(mode, {'review', 'train', 'reload'})
         self.assertEqual(len(calls), 1)
-        self.assertEqual(weighted.builder_ast(path), weighted.builder_ast(self.root / '03_efficientnetb0.ipynb'))
+        self.assertEqual(weighted.builder_ast(path), weighted.builder_ast(self.root / 'notebooks' / '03_efficientnetb0.ipynb'))
 
 
 if __name__ == '__main__':
