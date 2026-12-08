@@ -15,6 +15,7 @@ WasteWise/
     utils/                          # Experiment loading, training and comparison utilities
     models/                         # Model run directories, checkpoints and saved results
     data/WasteWise_UF_Recycling_Rules.xlsx
+    data/samples/                   # Six demonstration images, saved outcomes and attribution
     data_preparation.py             # Checksum-bound preparation utility
     data_splitting.py               # Checksum-bound split verifier
   deployment/
@@ -32,17 +33,19 @@ WasteWise/
 Model run directories keep their checkpoints, configurations, metrics, histories,
 and predictions together. Only the selected unweighted EfficientNet-B0 checkpoint
 is included in Git; the other checkpoints and original images remain local.
-The rules workbook is runtime data; demonstration images will be added separately.
+The rules workbook is runtime data. Six [demonstration images](src/data/samples/README.md)
+include saved accepted predictions and withholding cases, with attribution and licenses.
 
 The two preparation utilities remain directly under `src/` because the split
 verifier checks their exact source hashes. Historical configurations and provenance
 retain their original paths and hashes; those records have not been rewritten to
 describe this layout. Notebooks remain at the root and retain their saved outputs.
 
-Project documents, sample images, a demo video, and an exported Grafana dashboard
-are deferred. Their empty directories and placeholder files are not included.
+Project documents and a demo video are deferred. Their empty directories and
+placeholder files are not included.
 Grafana is configured through the existing Compose service and persistent volume;
-the manual setup below remains necessary until a dashboard export is provided.
+the manual data-source setup below remains necessary when importing the
+[exported dashboard](monitoring/grafana/dashboard.json) into another instance.
 
 ## Dataset and inclusion
 
