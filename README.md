@@ -84,7 +84,7 @@ To stop the stack while keeping monitoring data, run `docker compose -f deployme
 
 ## Demo
 
-**Pending:** the demonstration video and its link will be added separately.
+[Watch the WasteWise AI system demonstration (MP4)](videos/system_demo.mp4).
 
 ## Deployment
 
@@ -149,4 +149,4 @@ Reported experimental results come from saved executed runs; assistance with doc
 ## Scope and Limitations
 
 Cloud hosting, Kubernetes, automated retraining, and automated dashboard/data-source provisioning are outside this local prototype's scope. Docker Compose and manual Grafana import are sufficient for the current deployment.
-The trained model, runtime assets, sample data, Docker, Prometheus, Grafana, and project PDFs are included. The demonstration video remains pending.
+The trained model, runtime assets, sample data, Docker, Prometheus, Grafana, project PDFs, and demonstration video are included.
